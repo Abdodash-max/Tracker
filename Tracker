@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Package Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #tracking-info {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: white;
+            border: 1px solid #ddd;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Package Tracking Website</h1>
+    <p>Enter a tracking number to check the status.</p>
+    <input type="text" id="tracking-number" placeholder="Enter tracking number (e.g., 123456789)">
+    <button onclick="trackPackage()">Track Package</button>
+    
+    <div id="tracking-info">
+        <h2>Tracking Details</h2>
+        <p id="status"></p>
+        <p id="location"></p>
+        <p id="eta"></p>
+    </div>
+
+    <script>
+        function trackPackage() {
+            const trackingNumber = document.getElementById('tracking-number').value;
+            const infoDiv = document.getElementById('tracking-info');
+            
+            if (!trackingNumber) {
+                alert('Please enter a tracking number.');
+                return;
+            }
+            
+            // Simulate tracking data (replace with real API if needed)
+            const statuses = {
+                '123456789': {
+                    status: 'In Transit',
+                    location: 'New York, NY',
+                    eta: 'Expected delivery: Tomorrow'
+                },
+                '987654321': {
+                    status: 'Delivered',
+                    location: 'Los Angeles, CA',
+                    eta: 'Delivered on 2023-10-01'
+                }
+            };
+            
+            const data = statuses[trackingNumber];
+            if (data) {
+                document.getElementById('status').textContent = `Status: ${data.status}`;
+                document.getElementById('location').textContent = `Current Location: ${data.location}`;
+                document.getElementById('eta').textContent = data.eta;
+                infoDiv.style.display = 'block';
+            } else {
+                alert('Tracking number not found. Try 123456789 or 987654321 for demo.');
+                infoDiv.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
